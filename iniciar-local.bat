@@ -16,8 +16,8 @@ if errorlevel 1 (
 )
 
 echo Iniciando ChurchManager local...
-start "ChurchManager API" cmd /k "cd /d "%~dp0backend\ChurchManager.Api" && dotnet restore && dotnet run --urls http://localhost:5080"
-start "ChurchManager Frontend" cmd /k "cd /d "%~dp0frontend" && npm install && npm run dev"
+start "ChurchManager API" /D "%~dp0backend\ChurchManager.Api" cmd /k "dotnet restore && dotnet run --urls http://localhost:5080"
+start "ChurchManager Frontend" /D "%~dp0frontend" cmd /k "npm install && npm run dev"
 
 echo API:      http://localhost:5080
 echo Frontend: http://localhost:5173
