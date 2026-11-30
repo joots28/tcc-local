@@ -97,7 +97,7 @@ var originCandidates = new[]
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:3000",
-    "https://localhost", // Origem padrão do WebView Android (Capacitor).
+    "http://localhost", // Origem padrão do WebView Android (Capacitor).
     "capacitor://localhost",
     configuredFrontend,
 };
