@@ -246,3 +246,56 @@ body[data-theme="dark"] .auth-demo-hint {
     padding-bottom: 12px;
   }
 }
+
+
+.native-server-config {
+  margin: 12px 24px 0;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f172a;
+}
+
+.native-server-config summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.native-server-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 14px;
+}
+
+.native-server-fields p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.native-server-save {
+  min-height: 42px;
+  border: 0;
+  border-radius: 10px;
+  padding: 0 14px;
+  background: #1e40af;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+body[data-theme="dark"] .native-server-config {
+  border-color: #334155;
+  background: #111827;
+  color: #f8fafc;
+}
+
+body[data-theme="dark"] .native-server-config summary {
+  color: #e2e8f0;
+}

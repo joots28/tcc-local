@@ -1,5 +1,6 @@
 import Icon from '../../components/Icon.jsx';
 import { useState } from 'react';
+import { Capacitor } from '@capacitor/core';
 import Button from '../../components/ui/Button.jsx';
 import Brand from '../../components/ui/Brand.jsx';
 import ThemeToggle from '../../components/ui/ThemeToggle.jsx';
@@ -11,6 +12,10 @@ import './Auth.css';
 
 export default function Auth({ onLogin, onRegister, theme, onToggleTheme, initialNotice = '' }) {
   const memberPortal = window.location.pathname.startsWith('/membro');
+  const isNativeApp = Capacitor.isNativePlatform();
+  const [apiAddress, setApiAddress] = useState(
+    () => window.localStorage.getItem('churchmanager-api-url') || 'http://192.168.0.10:5080'
+  );
   const portal = memberPortal ? 'member' : 'admin';
   const [screen, setScreen] = useState('login');
   const [step, setStep] = useState(1);
@@ -28,6 +33,23 @@ export default function Auth({ onLogin, onRegister, theme, onToggleTheme, initia
   });
 
   const change = (key, value) => setForm(old => ({ ...old, [key]: value }));
+
+  const saveApiAddress = () => {
+    try {
+      const parsed = new URL(apiAddress.trim());
+      if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) {
+        throw new Error('Informe um endereço HTTP ou HTTPS válido.');
+      }
+      if (parsed.pathname !== '/' || parsed.search || parsed.hash) {
+        throw new Error('Informe somente o endereço e a porta do servidor.');
+      }
+
+      window.localStorage.setItem('churchmanager-api-url', parsed.origin);
+      window.location.reload();
+    } catch (saveError) {
+      setError(saveError.message || 'Endereço do servidor inválido.');
+    }
+  };
 
   const submit = async event => {
     event.preventDefault();
@@ -104,6 +126,28 @@ export default function Auth({ onLogin, onRegister, theme, onToggleTheme, initia
             <button className="back-link" type="button" onClick={() => { setScreen('login'); setError(''); }}>
               <span aria-hidden="true">←</span> Voltar ao acesso
             </button>
+          )}
+
+          {isNativeApp && screen === 'login' && (
+            <details className="native-server-config">
+              <summary>Configurar conexão com o computador</summary>
+              <div className="native-server-fields">
+                <InputField
+                  label="Endereço da API"
+                  name="apiAddress"
+                  value={apiAddress}
+                  onChange={(_, value) => setApiAddress(value)}
+                  placeholder="http://192.168.0.10:5080"
+                  icon="monitor"
+                  autoComplete="url"
+                  maxLength={240}
+                />
+                <button className="native-server-save" type="button" onClick={saveApiAddress}>
+                  Salvar endereço do servidor
+                </button>
+                <p>O celular e o computador precisam estar na mesma rede Wi-Fi. No computador, inicie o servidor de rede do ChurchManager e informe o IP local dele, não use localhost.</p>
+              </div>
+            </details>
           )}
 
           <div className="auth-hero">

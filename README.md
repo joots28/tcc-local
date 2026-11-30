@@ -97,3 +97,39 @@ tcc-local/
 ├── docs/                      # Documentação técnica
 └── iniciar-local.bat          # Inicialização no Windows
 ```
+
+
+## Aplicativo Android (APK)
+
+O projeto usa Capacitor para empacotar a interface React em um aplicativo Android. A API e o SQLite continuam no computador que funciona como servidor da rede local.
+
+1. No Windows, execute `iniciar-servidor-rede.bat` no computador que contém o banco.
+2. No celular, conecte-se à mesma rede Wi-Fi.
+3. Abra o APK e, na tela de login, expanda **Configurar conexão com o computador**.
+4. Informe o endereço da API, por exemplo `http://192.168.0.10:5080`, usando o IP local mostrado pelo Windows.
+5. Salve o endereço e faça login normalmente.
+
+O Android não abre diretamente o arquivo SQLite do Windows. Ele acessa a API pela rede local. O banco permanece no computador servidor.
+
+## Aplicativo Windows (.exe)
+
+O instalador Windows usa Electron para abrir a interface React e iniciar a API .NET localmente. O .NET é publicado como executável autocontido, então o usuário final não precisa instalar o SDK .NET.
+
+O banco do aplicativo Windows fica na pasta de dados do usuário do Windows. Ele é independente do banco usado pelo servidor de rede, a menos que os dados sejam migrados manualmente.
+
+## Gerar os instaladores no GitHub
+
+A cada push na branch `main`, o workflow **Build installers** gera:
+- `ChurchManager-Android-APK`: APK Android de demonstração (debug-signed).
+- `ChurchManager-Windows-EXE`: instalador Windows NSIS.
+
+Os arquivos ficam em **Actions → Build installers → Artifacts**. O APK de debug pode ser instalado manualmente em Android compatível, mas não é um pacote assinado para publicação na Play Store.
+
+## Requisitos para desenvolvimento e compilação
+
+- Node.js 24 (Capacitor 8 e Electron atuais).
+- .NET SDK 8.
+- Para abrir/compilar o projeto Android localmente: Android Studio e Android SDK.
+- Para gerar o instalador Windows localmente: ambiente Windows.
+
+A documentação oficial do Capacitor 8 exige Node.js 22 ou superior e Android Studio compatível. Consulte [Capacitor Android](https://capacitorjs.com/docs/v8/android) e [Configuração de ambiente](https://capacitorjs.com/docs/v8/getting-started/environment-setup).

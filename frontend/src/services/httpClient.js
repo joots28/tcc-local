@@ -1,4 +1,17 @@
-export const API_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5080').replace(/\/$/, '');
+const desktopApiUrl = typeof window !== 'undefined'
+  ? window.churchManagerDesktop?.apiUrl
+  : '';
+
+const mobileApiUrl = typeof window !== 'undefined'
+  ? window.localStorage?.getItem('churchmanager-api-url')
+  : '';
+
+export const API_URL = (
+  desktopApiUrl ||
+  mobileApiUrl ||
+  import.meta.env.VITE_API_URL ||
+  'http://localhost:5080'
+).replace(/\/$/, '');
 export const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
 
 export async function api(path, options = {}) {
